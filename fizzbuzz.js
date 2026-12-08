@@ -1,5 +1,9 @@
 let answer = parseInt(prompt("Please enter the number you would like to FizzBuzz up to: ")) //  should create a little popup box that asks the user for a number.
 
-for (let i = 1; i <= answer; i++) {
-    console.log(i);
+for (let i = 1; i <= answer; i++) { //  We declare a variable i and assign it 1: the initial value of the variable i in our loop. The second clause, i <= answer is our condition. We want to loop until i is greater than answer. The third clause, i++, tells our loop to increment i by 1 every iteration. As a result, if the user inputs 10, this loop would print numbers 1 - 10 to the console.
+    if (i % 3 === 0) { 
+        console.log("Fizz");
+    } else {
+        console.log(i);
+    }
 }
