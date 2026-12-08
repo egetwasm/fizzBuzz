@@ -1,11 +1,28 @@
-let answer = parseInt(prompt("Please enter the number you would like to FizzBuzz up to: ")) //  should create a little popup box that asks the user for a number.
+const form = document.querySelector("#fizzbuzz-form");
+const limitInput = document.querySelector("#limit");
+const results = document.querySelector("#results");
 
-for (let i = 1; i <= answer; i++) { //  We declare a variable i and assign it 1: the initial value of the variable i in our loop. The second clause, i <= answer is our condition. We want to loop until i is greater than answer. The third clause, i++, tells our loop to increment i by 1 every iteration. As a result, if the user inputs 10, this loop would print numbers 1 - 10 to the console.
-    if (i % 3 === 0) { // checks whether the variable i is evenly divisible by 3 (meaning it is a multiple of 3).
-        console.log("Fizz");
-    } else if (i % 5 === 0) {
-        console.log("Buzz"); 
-    } else {
-        console.log(i);
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const limit = Number(limitInput.value);
+    const items = document.createDocumentFragment();
+
+    for (let i = 1; i <= limit; i++) { // We declare i as 1, then loop until it is greater than limit. The i++ clause increments it by 1 each time, so entering 10 displays results for numbers 1-10 on the page.
+        const item = document.createElement("li");
+
+        if (i % 3 === 0 && i % 5 === 0) { // If the current number is divisible by 3 and 5 then display FizzBuzz.
+            item.textContent = "FizzBuzz";
+        } else if (i % 3 === 0) { // checks whether the variable i is evenly divisible by 3 (meaning it is a multiple of 3).
+            item.textContent = "Fizz";
+        } else if (i % 5 === 0) { // checks whether the variable i is evenly divisible by 5 (meaning it is a multiple of 5).
+            item.textContent = "Buzz";
+        } else {
+            item.textContent = i;
+        }
+
+        items.appendChild(item);
     }
-}
+
+    results.replaceChildren(items);
+});
